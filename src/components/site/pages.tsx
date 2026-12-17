@@ -1,3 +1,6 @@
+Warning: truncated output (original token count: 31494)
+Total output lines: 1304
+
 import { OptimizedImage } from '@/components/site/optimized-image';
 import { FeaturedGuide } from '@/components/site/featured-guide';
 import { lazy, Suspense, useEffect, useRef, useState } from 'react';
@@ -273,8 +276,8 @@ export function Services() {
         <div className="container services-hero-inner">
           <div className="services-hero-copy">
             <h1>SEO for House Cleaning Companies | Serpo Rank</h1>
-            <p>serporank helps house cleaning companies improve search visibility, strengthen their websites, and make it easier for potential customers to find and enquire about their services.</p>
-            <p>From technical SEO and on-page optimisation to local search visibility and website improvements, our work focuses on building a stronger foundation for sustainable organic growth.</p>
+            <p>Here in SerpoRank, we help house cleaning companies improve search visibility, strengthen their websites, and make it easier for potential customers to find and enquire about their services.</p>
+            <p>From technical SEO and on-page optimisation to local search visibility and website improvements, SerpoRank focuses on building a stronger foundation for sustainable organic growth.</p>
             <Link className="button" to={homePath} hash="book-free-audit">Get Your Free SEO Audit <ArrowRight size={16} /></Link>
           </div>
           <div className="services-hero-image">
@@ -689,128 +692,7 @@ function ServiceBriefSections({ content }: { content: ServiceBrief }) {
         <p className="service-brief-note">{content.helpNote}</p>
       </div>
     </section>
-    <section className="section container service-brief-provides" aria-labelledby={`${sectionId}-provides-title`}>
-      <h2 id={`${sectionId}-provides-title`}>What We Provide</h2>
-      <p>{content.providesIntro}</p>
-      <ul className="service-brief-list">{content.provides.map((item) => <li key={item}><CheckCircle2 size={17} aria-hidden="true" /><span>{item}</span></li>)}</ul>
-    </section>
-    <section className="section container service-brief-process" aria-labelledby={`${sectionId}-process-title`}>
-      <h2 id={`${sectionId}-process-title`}>Our Process</h2>
-      <ol>{content.process.map((step) => <li key={step.number}><span>{step.number}</span><div><h3>{step.title}</h3><p>{step.text}</p></div></li>)}</ol>
-    </section>
-    <section className="section service-brief-trust" aria-labelledby={`${sectionId}-trust-title`}>
-      <div className="container"><h2 id={`${sectionId}-trust-title`}>Why Trust Us</h2>{content.trust.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}</div>
-    </section>
-    <FounderCard servicesPage hideEyebrow prominent description={founderDescription} />
-    <section className="section container service-brief-faq" aria-labelledby={`${sectionId}-faq-title`}>
-      <h2 id={`${sectionId}-faq-title`}>Frequently Asked Questions</h2>
-      <Accordion.Root type="multiple" className="local-faq-grid">{content.faqs.map((faq, index) => <Accordion.Item key={faq.question} value={String(index)} className="local-faq-item"><Accordion.Header><Accordion.Trigger className="local-faq-trigger">{faq.question}<span aria-hidden="true">+</span></Accordion.Trigger></Accordion.Header><Accordion.Content className="local-faq-answer"><p>{faq.answer}</p></Accordion.Content></Accordion.Item>)}</Accordion.Root>
-    </section>
-  </>;
-}
-
-type ServiceArticleBlock =
-  | { type: 'paragraph'; text: string }
-  | { type: 'heading'; text: string }
-  | { type: 'list'; items: string[] }
-  | { type: 'cta'; text: string };
-type ServiceArticleSection = { title: string; blocks: ServiceArticleBlock[] };
-type ServiceArticle = { title: string; heroLead: string; heroBody: string[]; heroCta: string; sections: ServiceArticleSection[] };
-
-function parseServiceArticle(markdown: string): ServiceArticle {
-  const sections: ServiceArticleSection[] = [];
-  const heroParagraphs: string[] = [];
-  let title = '';
-  let heroCta = '';
-  let currentSection: ServiceArticleSection | undefined;
-  let paragraphLines: string[] = [];
-  let listItems: string[] = [];
-
-  const flush = () => {
-    const paragraph = paragraphLines.join(' ').trim();
-    if (paragraph) {
-      const block: ServiceArticleBlock = { type: 'paragraph', text: paragraph };
-      if (currentSection) currentSection.blocks.push(block);
-      else heroParagraphs.push(paragraph);
-    }
-    paragraphLines = [];
-    if (listItems.length) {
-      currentSection?.blocks.push({ type: 'list', items: listItems });
-      listItems = [];
-    }
-  };
-
-  for (const rawLine of markdown.split(/\r?\n/)) {
-    const line = rawLine.trim();
-    if (line.startsWith('# ')) {
-      flush();
-      title = line.slice(2).trim();
-    } else if (line.startsWith('## ')) {
-      flush();
-      currentSection = { title: line.slice(3).trim(), blocks: [] };
-      sections.push(currentSection);
-    } else if (line.startsWith('### ')) {
-      flush();
-      currentSection?.blocks.push({ type: 'heading', text: line.slice(4).trim() });
-    } else {
-      const cta = line.match(/^\*\*CTA:\s*(.*?)\*\*$/);
-      const listItem = line.match(/^[-*]\s+(.+)$/);
-      if (cta) {
-        flush();
-        if (currentSection) currentSection.blocks.push({ type: 'cta', text: cta[1] ?? '' });
-        else heroCta = cta[1] ?? '';
-      } else if (listItem) {
-        if (paragraphLines.length) flush();
-        listItems.push(listItem[1] ?? '');
-      } else if (!line) flush();
-      else paragraphLines.push(line);
-    }
-  }
-  flush();
-
-  return {
-    title,
-    heroLead: heroParagraphs[0] ?? '',
-    heroBody: heroParagraphs.slice(1),
-    heroCta,
-    sections,
-  };
-}
-
-function renderServiceInline(text: string): React.ReactNode {
-  return text.split(/(\*\*.+?\*\*|\*[^*]+\*|`[^`]+`)/g).filter(Boolean).map((part, index) => {
-    if (part.startsWith('**') && part.endsWith('**')) return <strong key={index}>{part.slice(2, -2)}</strong>;
-    if (part.startsWith('*') && part.endsWith('*')) return <em key={index}>{part.slice(1, -1)}</em>;
-    if (part.startsWith('`') && part.endsWith('`')) return <code key={index}>{part.slice(1, -1)}</code>;
-    return part;
-  });
-}
-
-function articleCtaTarget(sectionTitle: string) {
-  const section = sectionTitle.toLowerCase();
-  return section.includes('trust') || section.includes('certification') ? '/about' : '/contact';
-}
-
-function ServiceArticleBlocks({ blocks, sectionTitle }: { blocks: ServiceArticleBlock[]; sectionTitle: string }) {
-  return <>{blocks.map((block, index) => {
-    if (block.type === 'heading') return <h3 key={index}>{renderServiceInline(block.text)}</h3>;
-    if (block.type === 'list') return <ul className="service-article-list" key={index}>{block.items.map((item) => <li key={item}>{renderServiceInline(item)}</li>)}</ul>;
-    if (block.type === 'cta') {
-      const target = articleCtaTarget(sectionTitle);
-      const isButton = target === '/contact';
-      return <Link className={isButton ? 'button service-article-cta-link' : 'text-link service-article-cta-link'} to={target} key={index}>{block.text} <ArrowRight size={16} aria-hidden="true" /></Link>;
-    }
-    return <p key={index}>{renderServiceInline(block.text)}</p>;
-  })}</>;
-}
-
-function splitArticleSubsections(blocks: ServiceArticleBlock[]) {
-  const intro: ServiceArticleBlock[] = [];
-  const subsections: { title: string; blocks: ServiceArticleBlock[] }[] = [];
-  let current: { title: string; blocks: ServiceArticleBlock[] } | undefined;
-  for (const block of blocks) {
-    if (block.type === 'heading') {
-      current = { title: block.text, blocks: [] };
+    <section className="section container service-brief-provides" aria-label…1494 tokens truncated…ocks: [] };
       subsections.push(current);
     } else if (current) current.blocks.push(block);
     else intro.push(block);
@@ -1300,4 +1182,5 @@ export function WebsiteDevelopmentPage() { return <DetailLandingPage content={we
 function Placeholder({ title }: { title: string }) {
   return <><SeoMeta title={`${title} | Serpo Rank`} description={`${title} from Serpo Rank. More visibility, more growth.`} /><main className="placeholder container"><span className="eyebrow">SERPO RANK</span><h1>{title}</h1><p>Coming soon. This page will be built next and connected to the rest of your SEO growth journey.</p><Link className="button" to="/contact">Get Started <ArrowRight size={16} /></Link></main><Footer /></>;
 }
+
 
