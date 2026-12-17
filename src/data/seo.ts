@@ -8,7 +8,7 @@ export const seoPages = {
   home: {
     path: homePath,
     title: 'SEO for House Cleaning Companies | Serpo Rank',
-    description: 'serporank helps house cleaning companies improve visibility, attract qualified leads, and turn Google searches into bookings.',
+    description: 'Here in SerpoRank, we help house cleaning companies improve visibility, attract qualified leads, and turn Google searches into bookings.',
   },
   services: {
     path: '/services',
@@ -91,3 +91,4 @@ export function seoHead(page: (typeof seoPages)[keyof typeof seoPages]) {
     }],
   };
 }
+
