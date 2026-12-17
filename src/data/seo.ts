@@ -7,8 +7,8 @@ export { siteOrigin } from './business';
 export const seoPages = {
   home: {
     path: homePath,
-    title: 'SEO for House Cleaning Businesses | Rank Higher on Google and Get More Bookings',
-    description: 'Struggling to get found on Google? Our SEO for house cleaning businesses helps boost visibility, attract qualified leads, and turn searches into bookings.',
+    title: 'SEO for House Cleaning Companies | Serpo Rank',
+    description: 'serporank helps house cleaning companies improve visibility, attract qualified leads, and turn Google searches into bookings.',
   },
   services: {
     path: '/services',
