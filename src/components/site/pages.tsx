@@ -273,7 +273,7 @@ export function Services() {
         <div className="container services-hero-inner">
           <div className="services-hero-copy">
             <h1>SEO for House Cleaning Companies | Serpo Rank</h1>
-            <p>Here in SerpoRank, we help house cleaning companies improve search visibility, strengthen their websites, and make it easier for potential customers to find and enquire about their services.</p>
+            <p>Here in SerpoRank, We help house cleaning companies improve search visibility, strengthen their websites, and make it easier for potential customers to find and enquire about their services.</p>
             <p>From technical SEO and on-page optimisation to local search visibility and website improvements, SerpoRank focuses on building a stronger foundation for sustainable organic growth.</p>
             <Link className="button" to={homePath} hash="book-free-audit">Get Your Free SEO Audit <ArrowRight size={16} /></Link>
           </div>
