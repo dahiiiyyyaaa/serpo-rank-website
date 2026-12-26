@@ -1,7 +1,8 @@
-import { createFileRoute, redirect } from "@tanstack/react-router";
-import { homePath } from '@/data/site-paths';
+import { createFileRoute } from "@tanstack/react-router";
+import { Services } from "@/components/site/pages";
+import { seoHead, seoPages } from "@/data/seo";
+
 export const Route = createFileRoute("/")({
- beforeLoad: ({ location }) => {
-   throw redirect({ to: homePath, hash: location.hash, search: true, statusCode: 301 });
- },
+  component: Services,
+  head: () => seoHead(seoPages.home),
 });
