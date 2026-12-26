@@ -1,5 +1,5 @@
 /** Keep the homepage destination and its section links consistent everywhere. */
-export const homePath = "/seo-for-home-cleaning-businesses/" as const;
+export const homePath = "/" as const;
 export const servicesHash = "our-seo-services";
 export const auditHash = "book-free-audit";
 export const canonicalOrigin = "https://serporank.com" as const;
@@ -20,10 +20,10 @@ const canonicalSlashlessPaths = new Set([
 /** Exact matches only: individual service pages retain their existing URLs. */
 export function permanentDestination(input: URL): string | undefined {
   const destinations: Record<string, string> = {
-    "/": homePath,
     "/seo-for-home-cleaning-businesses": homePath,
-    "/services": `${homePath}#${servicesHash}`,
-    "/services/": `${homePath}#${servicesHash}`,
+    "/seo-for-home-cleaning-businesses/": homePath,
+    "/services": homePath,
+    "/services/": homePath,
     "/seo-audit": `${homePath}#${auditHash}`,
     "/seo-audit/": `${homePath}#${auditHash}`,
     "/services/seo-audits": `${homePath}#${auditHash}`,
