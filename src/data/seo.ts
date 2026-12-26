@@ -13,8 +13,8 @@ export const seoPages = {
   services: {
     path: '/services',
     canonicalPath: homePath,
-    title: 'SEO Services for Home Cleaning Businesses',
-    description: 'Explore SEO services from Serpo Rank, including Local SEO, Technical SEO, On-Page SEO, Off-Page SEO, and website optimization for home cleaning businesses.',
+    title: 'SEO services for your Cleaning Business',
+    description: 'Explore SEO services, including Local SEO, Technical SEO, On-Page SEO, Off-Page SEO, and website optimization for home cleaning businesses.',
   },
   pricing: {
     path: '/packages',
