@@ -7,14 +7,14 @@ export { siteOrigin } from './business';
 export const seoPages = {
   home: {
     path: homePath,
-    title: 'SEO for House Cleaning Companies | Serpo Rank',
-    description: 'Here in SerpoRank, We help house cleaning companies improve search visibility, strengthen their websites, and make it easier for potential customers to find and enquire about their services.',
+    title: 'SEO for Home Cleaning Businesses | Serpo Rank',
+    description: 'Serpo Rank helps home cleaning businesses improve Google rankings, attract more local customers, and generate qualified enquiries through strategic Local, Technical, and On-Page SEO.',
   },
   services: {
     path: '/services',
     canonicalPath: homePath,
-    title: 'SEO for House Cleaning Businesses | Rank Higher on Google and Get More Bookings',
-    description: 'Struggling to get found on Google? Our SEO for house cleaning businesses helps boost visibility, attract qualified leads, and turn searches into bookings.',
+    title: 'SEO Services for Home Cleaning Businesses',
+    description: 'Explore SEO services from Serpo Rank, including Local SEO, Technical SEO, On-Page SEO, Off-Page SEO, and website optimization for home cleaning businesses.',
   },
   pricing: {
     path: '/packages',
@@ -28,8 +28,8 @@ export const seoPages = {
   },
   about: {
     path: '/about',
-    title: 'About Serpo Rank | SEO Specialists',
-    description: 'Learn about Serpo Rank and our approach to helping businesses improve search visibility through practical SEO.',
+    title: 'About Us | SEO Specialists for Cleaning Businesses',
+    description: 'Meet the team behind Serpo Rank. Learn about our approach to SEO, our expertise, and how we help home cleaning businesses improve their online visibility.',
   },
   contact: {
     path: '/contact',
