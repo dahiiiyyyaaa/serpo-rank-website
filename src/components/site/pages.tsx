@@ -261,7 +261,7 @@ function SupportPoint({ icon, title, text }: { icon: React.ReactNode; title: str
 
 export function Services() {
   const { pathname } = useLocation();
-  const pageSeo = pathname === '/' ? seoPages.home : seoPages.services;
+  const pageSeo = pathname === '/' || pathname === homePath ? seoPages.home : seoPages.services;
   return <>
     <SeoMeta
       title={pageSeo.title}
